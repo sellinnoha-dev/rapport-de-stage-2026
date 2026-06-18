@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio numérique du rapport de stage de Noha Perciot-Sellin - BTS CIEL Option A, entreprise Insersite.">
+    <meta name="theme-color" content="#0f172a">
+    <title>Rapport de Stage | Noha Perciot-Sellin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --primary: #0ea5e9;
+            --primary-glow: rgba(14, 165, 233, 0.5);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero-content h2 {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-weight: 400;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(14, 165, 233, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid var(--primary);
+            font-weight: 600;
+            margin: 0.5rem;
+            animation: fadeIn 1s ease-out 1s both;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-container {
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .section-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: var(--primary);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+        }
+
+        .card h3:first-child {
+            margin-top: 0;
+        }
+
+        .card p {
+            margin-bottom: 1.5rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card li {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .card li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px var(--primary-glow);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #0284c7;
+            box-shadow: 0 0 25px var(--primary-glow);
+            transform: scale(1.02);
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .img-container {
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .img-caption {
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .tech-badge {
+            display: inline-block;
+            background: #334155;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            nav { flex-wrap: wrap; gap: 1rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="accueil">
+        <div class="hero-content">
+            <h1>Noha Perciot-Sellin</h1>
+            <h2>Rapport de Stage - BTS CIEL Option A (Informatique et Réseaux)</h2>
+            <div class="badge">Entreprise : Insersite</div>
+            <div class="badge">Période : 11 Mai - 3 Juillet 2026</div>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#intro">Introduction</a>
+        <a href="#parcoursnum">Sécurité Web</a>
+        <a href="#crud">Développement CRUD</a>
+        <a href="#wifi">Intervention Wi-Fi</a>
+        <a href="#reseau">Réseau & Baie</a>
+    </nav>
+
+    <main>
+        <section id="intro" class="section-container">
+            <h2 class="section-title">Présentation du Stage</h2>
+            <div class="card">
+                <p>Ce portfolio numérique, conçu pour être hébergé sur Vercel, présente les différentes interventions techniques réalisées au cours de mon stage de première année de <strong>BTS CIEL</strong> au sein de l'entreprise <strong>Insersite</strong> (Les Mureaux).</p>
+                <p>Mes missions ont été très polyvalentes, touchant à la fois au matériel réseau (Switch, Routeur), au développement web, et à la cybersécurité applicative sur des plateformes de production.</p>
+            </div>
+        </section>
+
+        <section id="parcoursnum" class="section-container">
+            <h2 class="section-title">Axe 1 : Sécurisation de ParcoursNum</h2>
+            <div class="card">
+                <p><strong>Qu'est-ce que ParcoursNum ?</strong> Il s'agit d'une plateforme officielle, autorisée par plusieurs entreprises partenaires et par la mairie, destinée à gérer les dossiers sensibles de nombreux bénéficiaires.</p>
+                <p><strong>Contexte de l'intervention :</strong> J'ai dû intervenir en urgence à la suite d'une fuite de données constatée sur le site. Ma mission consistait à auditer la plateforme, appliquer des correctifs de sécurité et bloquer les failles critiques.</p>
+                
+                <h3>Patchs de sécurité déployés :</h3>
+                <ul>
+                    <li><strong>Protection du Numéro de Sécurité Sociale (NIR) :</strong> Faille critique détectée. Le champ acceptait une infinité de caractères, exposant la base de données à des crashs ou de nouvelles fuites. J'ai restreint strictement la saisie (<code>minlength</code>/<code>maxlength</code> de 15) et ajouté un contrôle par expression régulière (Regex) pour valider le format.</li>
+                    <li><strong>Blocage des injections de code (Typage SQL) :</strong> Les filtres de dates étaient de simples champs textes, permettant l'injection de code malveillant. J'ai converti ces éléments en sélecteurs natifs (<code>type="date"</code> et <code>type="time"</code>), sécurisant ainsi les requêtes SQL envoyées au serveur.</li>
+                    <li><strong>Purge des données :</strong> J'ai identifié et nettoyé des données de test (pollution BDD) qui faussaient l'intégralité des indicateurs de performance post-mise à jour.</li>
+                </ul>
+
+                <h3>UI/UX & Contrôles d'accès (RBAC) :</h3>
+                <ul>
+                    <li>Implémentation d'un correctif CSS (<code>overflow-x: auto;</code>) pour rendre les tableaux de bord volumineux lisibles sur tous les écrans sans casser le Responsive Design.</li>
+                    <li>Correction d'une anomalie bloquante sur mobile où l'absence de bouton "Retour" créait une impasse de navigation.</li>
+                    <li>Rétablissement de la hiérarchie des permissions : l'Administrateur n'avait plus les droits de modification des statistiques, contrairement au Responsable. Les privilèges ont été reconfigurés.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="crud" class="section-container">
+            <h2 class="section-title">Axe 2 : Projet Garage Sport Pro</h2>
+            <div class="card">
+                <p>Création intégrale d'une application dynamique de gestion de parc automobile, avec développement d'un back-office complet (Backend/Frontend).</p>
+                
+                <div class="tech-badge">⚠️ Projet déployé et fonctionnel en environnement local (Serveur XAMPP)</div>
+
+                <div style="text-align: center; margin: 2rem 0;">
+                    <a href="http://localhost/garage" target="_blank" rel="noopener noreferrer" class="btn">🚀 Accéder au projet local (XAMPP)</a>
+                </div>
+
+                <h3>Architecture CRUD (Create, Read, Update, Delete) :</h3>
+                <ul>
+                    <li><strong>Create & Read :</strong> Conception de formulaires sécurisés pour l'ajout de véhicules (marque, modèle, motorisation) et restitution dynamique du catalogue client via des requêtes SQL <code>SELECT</code>.</li>
+                    <li><strong>Update & Delete :</strong> Interface administrateur permettant l'édition en temps réel (<code>UPDATE</code>) ou la suppression définitive des véhicules vendus (<code>DELETE</code>).</li>
+                </ul>
+
+                <h3>Optimisation du stockage (Médias) :</h3>
+                <p>Pour garantir les performances du site et ne pas alourdir la base de données, j'ai codé un système d'upload ciblé. Les fichiers images sont enregistrés physiquement dans un répertoire du serveur web, tandis que seule l'URL de l'image est inscrite en base de données.</p>
+            </div>
+        </section>
+
+        <section id="wifi" class="section-container">
+            <h2 class="section-title">Axe 3 : Infrastructure Wi-Fi Insersite</h2>
+            <div class="card">
+                <p>Intervention de niveau 2 pour réinitialiser et reconfigurer intégralement la borne d'accès Wi-Fi d'entreprise <strong>Huawei AirEngine 5760-51</strong>, reliée à notre routeur pfSense.</p>
+
+                <h3>Diagnostics et résolutions :</h3>
+                <ul>
+                    <li><strong>Correction du fuseau horaire :</strong> La borne était paramétrée d'usine sur l'heure chinoise. Ce décalage entraînait le rejet des requêtes DHCP par le pfSense. Remise à l'heure locale effectuée pour stabiliser les baux IP.</li>
+                    <li><strong>Bypass du VLAN 101 :</strong> L'assistant Huawei forçait un VLAN de service (101) non reconnu par le switch. J'ai forcé le trafic sur le VLAN natif (VLAN 1) pour rétablir la communication réseau.</li>
+                    <li><strong>Conflit de passerelle (Gateway) :</strong> La borne écrasait l'IP du routeur avec la sienne, créant une boucle réseau. J'ai fixé la passerelle manuellement pour assurer le routage vers internet.</li>
+                    <li>Optimisation de la couverture radio en passant la puissance d'émission des antennes à 100%.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="reseau" class="section-container">
+            <h2 class="section-title">Axe 4 : Intervention Baie de Brassage</h2>
+            <div class="card">
+                <p>Gestion d'un incident critique suite à un acte de malveillance (débranchements et hard reset des équipements) nécessitant une intervention physique immédiate dans le local technique.</p>
+                <ul>
+                    <li>Reconfiguration via port console du pare-feu/routeur <strong>pfSense</strong> (pfsense.siteb.insersite.fr) pour contrôler la liaison WAN/LAN.</li>
+                    <li>Rebrassage matériel et redémarrage du commutateur de niveau 3 <strong>Huawei CloudEngine S5732-H</strong>.</li>
+                </ul>
+
+                <div class="image-grid">
+                    <div class="img-container">
+                        <!-- Ici c'est réparé avec la double extension -->
+                        <img src="1.jpg.jpg" alt="Console d'administration pfSense" loading="lazy">
+                        <div class="img-caption">Interface CLI du routeur pfSense</div>
+                    </div>
+                    <div class="img-container">
+                        <!-- Ici c'est réparé avec la double extension -->
+                        <img src="2.jpg.jpg" alt="Switch Huawei et câblage" loading="lazy">
+                        <div class="img-caption">Switch L3 Huawei CloudEngine S5732-H</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Noha Perciot-Sellin | BTS CIEL Option A</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.section-container').forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
